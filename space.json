@@ -1,0 +1,8 @@
+{
+  "description": "An AI company operations space where the owner assigns tasks to a coordinator, who dispatches them by trade (research, writing, development, operations, quality review), with a 3D office, task board, and delivery log.",
+  "entry": "client/dist/index.html",
+  "name": "AI 公司",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "ai-company"
+}

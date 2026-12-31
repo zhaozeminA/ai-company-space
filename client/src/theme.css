@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+  /* Warm rice-white ground, three-level greyscale, green only for
+     online / done / positive. Trade colour lives only on the
+     small rounded icon squares. */
+  --bg: #edf2ea;
+  --surface: #ffffff;
+  --surface-2: #e6ece1;
+  --text: #111111;
+  --dim: #525a64;
+  --border: #d9e2d2;
+  --accent: #166534;
+  --on-accent: #ffffff;
+  --accent-soft: #e4f0e7;
+  --ok: #166534;
+  --warn: #8a5205;
+  --danger: #b3261e;
+  --danger-soft: #f9e8e6;
+  --radius: 20px;
+  --trade-coordinator: #111111;
+  --trade-research: #0e7490;
+  --trade-content: #c2410c;
+  --trade-dev: #1e40af;
+  --trade-ops: #6d28d9;
+  --trade-qa: #be185d;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #22241e;
+    --surface: #2e2c26;
+    --surface-2: #3a372e;
+    --text: #f5f2ec;
+    --dim: #c9c2b2;
+    --border: #4a463c;
+    --accent: #4ade80;
+    --on-accent: #0b2113;
+    --accent-soft: #1e3324;
+    --ok: #4ade80;
+    --warn: #f0b95a;
+    --danger: #f28b82;
+    --danger-soft: #3a2320;
+    /* Icon squares stay saturated so the white glyph keeps contrast. */
+    --trade-coordinator: #3f3d38;
+    --trade-research: #0e7490;
+    --trade-content: #c2410c;
+    --trade-dev: #2563eb;
+    --trade-ops: #7c3aed;
+    --trade-qa: #db2777;
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
